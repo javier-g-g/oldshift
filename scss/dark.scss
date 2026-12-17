@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Clean Shift - Hoja de Estilos Alternativa (Modo Oscuro)
+   Diseño de Interfaces Web (DIW) - Tarea 02 (Actividad 4)
+   100% CSS puro (sin JavaScript): soporta botón HTML/CSS, :root.theme-dark
+   y @media (prefers-color-scheme: dark)
+   ========================================================================== */
+
+/* 1. ACTIVACIÓN MANUAL: clase :root.theme-dark o botón #toggleTema (CSS puro) */
+:root.theme-dark,
+#toggleTema:checked ~ .envoltura-pagina {
+  color-scheme: dark;
+
+  /* Paleta de marca adaptada para contraste >= 4.5:1 sobre fondos oscuros */
+  --color-primario: #45c7d4;
+  --color-primario-interaccion: #70d8e3;
+  --color-enlace-visitado: #c4a7f5;
+  --color-acento-amarillo: #fae667;
+  --color-acento-amarillo-interaccion: #e5d14e;
+
+  /* Superficies en gris muy oscuro (sin negro puro para grandes áreas) */
+  --fondo-cabecera-pie: #0e1216;
+  --borde-cabecera-pie: #242c35;
+  --fondo-franja-destacada: #152b30;
+  --color-texto-franja: #eef2f6;
+  --color-flecha-subir: #45c7d4;
+  --fondo-cuerpo: #12161b;
+  --fondo-superficie-tarjeta: #1c222a;
+  --fondo-superficie-secundaria: #252d37;
+  --fondo-input: #1e252e;
+  --fondo-fila-alterna: #1f262f;
+  --degradado-fondo-catalogo: linear-gradient(180deg, #161b21 0%, #1d232b 100%);
+  --fondo-escenario-carrusel: #000000;
+  --fondo-escenario-galeria: #000000;
+  --borde-galeria: #222222;
+
+  /* Tipografía y textos con alto contraste */
+  --color-texto-principal: #eef2f6;
+  --color-texto-destacado: #f5f8fa;
+  --color-texto-secundario: #b0bac5;
+  --color-texto-blanco: #ffffff;
+  --color-texto-sobre-primario: #0f1419;
+  --color-texto-sobre-acento: #192026;
+
+  /* Bordes y sombras */
+  --borde-tarjeta: rgba(255, 255, 255, 0.08);
+  --borde-suave: #343f4c;
+  --borde-sutil: #2a333e;
+  --sombra-tarjeta: 0 10px 24px rgba(0, 0, 0, 0.35);
+  --sombra-tarjeta-elevada: 0 16px 32px rgba(0, 0, 0, 0.5);
+}
+
+:root.theme-dark .boton-tema .icono-luna,
+#toggleTema:checked ~ .envoltura-pagina .boton-tema .icono-luna {
+  display: none;
+}
+
+:root.theme-dark .boton-tema .icono-sol,
+#toggleTema:checked ~ .envoltura-pagina .boton-tema .icono-sol {
+  display: inline-block;
+}
+
+:root.theme-dark .seccion-pagina-busqueda .btn-outline-dark,
+#toggleTema:checked ~ .envoltura-pagina .seccion-pagina-busqueda .btn-outline-dark {
+  color: var(--color-texto-principal);
+  border-color: var(--borde-suave);
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-texto-sobre-primario);
+  }
+}
+
+/* 2. ACTIVACIÓN AUTOMÁTICA SEGÚN PREFERENCIA DEL SISTEMA */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-primario: #45c7d4;
+    --color-primario-interaccion: #70d8e3;
+    --color-enlace-visitado: #c4a7f5;
+    --color-acento-amarillo: #fae667;
+    --color-acento-amarillo-interaccion: #e5d14e;
+
+    --fondo-cabecera-pie: #0e1216;
+    --borde-cabecera-pie: #242c35;
+    --fondo-franja-destacada: #152b30;
+    --color-texto-franja: #eef2f6;
+    --color-flecha-subir: #45c7d4;
+    --fondo-cuerpo: #12161b;
+    --fondo-superficie-tarjeta: #1c222a;
+    --fondo-superficie-secundaria: #252d37;
+    --fondo-input: #1e252e;
+    --fondo-fila-alterna: #1f262f;
+    --degradado-fondo-catalogo: linear-gradient(180deg, #161b21 0%, #1d232b 100%);
+    --fondo-escenario-carrusel: #000000;
+    --fondo-escenario-galeria: #000000;
+    --borde-galeria: #222222;
+
+    --color-texto-principal: #eef2f6;
+    --color-texto-destacado: #f5f8fa;
+    --color-texto-secundario: #b0bac5;
+    --color-texto-blanco: #ffffff;
+    --color-texto-sobre-primario: #0f1419;
+    --color-texto-sobre-acento: #192026;
+
+    --borde-tarjeta: rgba(255, 255, 255, 0.08);
+    --borde-suave: #343f4c;
+    --borde-sutil: #2a333e;
+    --sombra-tarjeta: 0 10px 24px rgba(0, 0, 0, 0.35);
+    --sombra-tarjeta-elevada: 0 16px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  .boton-tema .icono-luna {
+    display: none;
+  }
+
+  .boton-tema .icono-sol {
+    display: inline-block;
+  }
+
+  .seccion-pagina-busqueda .btn-outline-dark {
+    color: var(--color-texto-principal);
+    border-color: var(--borde-suave);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--color-primario);
+      border-color: var(--color-primario);
+      color: var(--color-texto-sobre-primario);
+    }
+  }
+
+  /* Si el sistema ya está en oscuro, pulsar el botón vuelve al modo claro */
+  #toggleTema:checked ~ .envoltura-pagina {
+    color-scheme: light;
+
+    --color-primario: #03818C;
+    --color-primario-interaccion: #095965;
+    --color-enlace-visitado: #5b3a8c;
+    --color-acento-amarillo: #fae667;
+    --color-acento-amarillo-interaccion: #e5d14e;
+
+    --fondo-cabecera-pie: #161e24;
+    --borde-cabecera-pie: #222c35;
+    --fondo-franja-destacada: #03818C;
+    --color-texto-franja: #ffffff;
+    --color-flecha-subir: #095965;
+    --fondo-cuerpo: #ffffff;
+    --fondo-superficie-tarjeta: #ffffff;
+    --fondo-superficie-secundaria: #f0f4f8;
+    --fondo-input: #ffffff;
+    --fondo-fila-alterna: #d8dee3;
+    --degradado-fondo-catalogo: linear-gradient(180deg, #cfd5d9 0%, #eceef1 100%);
+    --fondo-escenario-carrusel: #050607;
+    --fondo-escenario-galeria: #000000;
+    --borde-galeria: #222222;
+
+    --color-texto-principal: #192026;
+    --color-texto-destacado: #000000;
+    --color-texto-secundario: #5e6d7a;
+    --color-texto-blanco: #ffffff;
+    --color-texto-sobre-primario: #ffffff;
+    --color-texto-sobre-acento: #192026;
+
+    --borde-tarjeta: rgba(0, 0, 0, 0.06);
+    --borde-suave: #c8d1d9;
+    --borde-sutil: #eef2f5;
+    --sombra-tarjeta: 0 10px 20px rgba(0, 0, 0, 0.08);
+    --sombra-tarjeta-elevada: 0 16px 30px rgba(0, 0, 0, 0.15);
+
+    .boton-tema .icono-luna {
+      display: inline-block;
+    }
+
+    .boton-tema .icono-sol {
+      display: none;
+    }
+
+    .seccion-pagina-busqueda .btn-outline-dark {
+      color: #212529;
+      border-color: #212529;
+
+      &:hover,
+      &:focus-visible {
+        background-color: #212529;
+        border-color: #212529;
+        color: #ffffff;
+      }
+    }
+  }
+}
